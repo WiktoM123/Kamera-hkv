@@ -1,0 +1,10 @@
+# Skompilowane programy (buduje sie przez `make` / `make gui`)
+/kamera
+/kamera-gui
+*.o
+
+# Lokalne dane, ustawienia i zrzuty testowe
+config.json
+kamera-gui.json
+*.tmp
+*.bmp
