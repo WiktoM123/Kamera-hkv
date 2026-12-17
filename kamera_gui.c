@@ -2153,9 +2153,8 @@ static void draw_camera_tile(SDL_Renderer *renderer, RenderCache *cache,
         draw_outline(renderer, tile, 2, 80, 85, 95);
     }
     if (badge) {
-        int badge_scale = tile->w >= 500 ? 4 : 3;
-        draw_channel_badge(renderer, cam->channel, tile->x + 8, tile->y + 8,
-                           badge_scale);
+        /* Maly numerek kamery w rogu kafelka */
+        draw_channel_badge(renderer, cam->channel, tile->x + 4, tile->y + 4, 1);
     }
 }
 
@@ -2665,9 +2664,7 @@ static void draw_picker(SDL_Renderer *renderer, int win_w, int win_h,
         if (!on) {
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 150);
             SDL_RenderFillRect(renderer, &rect);
-            int badge_scale = rect.w >= 500 ? 4 : 3;
-            draw_channel_badge(renderer, i + 1, rect.x + 8, rect.y + 8,
-                               badge_scale);
+            draw_channel_badge(renderer, i + 1, rect.x + 4, rect.y + 4, 1);
         }
         draw_outline(renderer, &rect, 4,
                      on ? 110 : 120,
